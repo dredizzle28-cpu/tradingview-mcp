@@ -1,6 +1,6 @@
 # TradingView MCP — Claude Instructions
 
-68 tools for reading and controlling a live TradingView Desktop chart via CDP (port 9222).
+70 tools for reading and controlling a live TradingView Desktop chart via CDP (port 9222).
 
 ## Decision Tree — Which Tool When
 
@@ -82,7 +82,16 @@ Use `study_filter` parameter to target a specific indicator by name substring (e
 
 ### "TradingView isn't running"
 - `tv_launch` → auto-detect and launch TradingView with CDP on Mac/Win/Linux
-- `tv_health_check` → verify connection is working
+- `tv_health_check` → verify connection is working and return all available CDP targets/windows
+
+### "I need a chart on another monitor/window"
+TradingView Desktop exposes separate windows and chart tabs as CDP targets. MCP tools operate on the currently connected target.
+
+1. `target_list` or `tv_health_check` → list every available target with `target_id`, title, URL, chart ID, and connected status
+2. Pass `target_id` directly to chart, Pine, indicator, or screenshot tools when you want one command to run against a specific window
+3. Or use `target_switch` with `target_id` → set the default MCP target for follow-up commands
+
+`layout_switch` only changes layouts inside the connected window. `tab_switch` activates and reconnects to a tab target, but it cannot infer which monitor/window you meant without a target id.
 
 ## Context Management Rules
 
